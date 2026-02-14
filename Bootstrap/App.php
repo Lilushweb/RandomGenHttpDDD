@@ -2,7 +2,7 @@
 namespace Bootstrap;
 
 use Presentation\Http\Router;
-use Domain\Random\RandomNumberGenerator;
+use Domain\Random\PhpRandomNumberGenerator;
 use Domain\Random\Repository\RandomNumberRepository;
 use Infrastructure\Persistence\PgsqlRandomNumberRepository;
 use Application\Random\UseCase\GenerateRandomNumber;
@@ -40,15 +40,14 @@ final class App
             new PgsqlRandomNumberRepository($c->get('pdo'))
         );
 
-        // Генератор
-        $this->container->set(RandomNumberGenerator::class, fn($c) =>
-            new RandomNumberGenerator()
+        $this->container->set(PhpRandomNumberGenerator::class, fn($c) =>
+            new PhpRandomNumberGenerator()
         );
 
         // UseCase
         $this->container->set(GenerateRandomNumber::class, fn($c) =>
             new GenerateRandomNumber(
-                $c->get(RandomNumberGenerator::class),
+                $c->get(PhpRandomNumberGenerator::class),
                 $c->get(RandomNumberRepository::class)
             )
         );

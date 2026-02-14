@@ -5,14 +5,14 @@ namespace Application\Random\UseCase;
 use Application\Random\DTO\CreateRandomInput;
 use Application\Random\DTO\RandomOutput;
 use Domain\Random\Entity\RandomNumber;
-use Domain\Random\RandomNumberGenerator;
+use Domain\Random\RandomNumberGeneratorInterface;
 use Domain\Random\ValueObject\Range;
 use Domain\Random\Repository\RandomNumberRepository;
 
 final class GenerateRandomNumber
 {
     public function __construct(
-        private RandomNumberGenerator $generator,
+        private RandomNumberGeneratorInterface $generator,
         private RandomNumberRepository $repository
     ) {}
 

@@ -1,2 +1,6 @@
 /vendor/
 .env
+/grpc-go/
+/proto/
+/scripts/
+/generated/
